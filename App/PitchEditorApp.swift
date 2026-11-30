@@ -618,7 +618,7 @@ final class StandaloneEngine: ObservableObject {
             }.value
             let data = decoded.samples.withUnsafeBufferPointer { Data(buffer: $0) }
             // Only the extracted f0 contour is kept. The raw reference audio is discarded.
-            bridge.loadGhostTrack(fromFloatData: data, sampleRate: decoded.sampleRate) { [weak self] ok in
+            bridge.loadGhostTrack(fromFloat: data, sampleRate: decoded.sampleRate) { [weak self] ok in
                 if !ok { self?.alertMessage = "Could not extract a pitch contour from that file." }
             }
         } catch {
