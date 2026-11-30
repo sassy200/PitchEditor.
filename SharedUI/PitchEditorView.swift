@@ -963,7 +963,7 @@ final class PitchEditorModel: ObservableObject {
         for id in d.ids {
             guard let o = d.originals[id], let live = blob(id) else { continue }
             let off = o.timeOffsetSamples + dS
-            if bridge.setBlobTiming(id, offset: off, o.stretchRatio, undo: false) {
+            if bridge.setTiming(id, offset: off, stretch: stretch, undo: false) {
                 live.timeOffsetSamples = off
             }
         }
