@@ -28,7 +28,7 @@ public final class PitchEditorAudioUnit: AUAudioUnit {
 
     private var inputBusArray: AUAudioUnitBusArray!
     private var outputBusArray: AUAudioUnitBusArray!
-    private var renderBlock: AUInternalRenderBlock!
+    private var engineRenderBlock: AUInternalRenderBlock!
     private var pendingState: [String: Any]?
 
     // MARK: Init
@@ -50,14 +50,14 @@ public final class PitchEditorAudioUnit: AUAudioUnit {
         outputBusArray = AUAudioUnitBusArray(audioUnit: self, busType: .output, busses: [outBus])
 
         maximumFramesToRender = 4096
-        renderBlock = bridge.makeInternalRenderBlock()
+        engineRenderBlock = bridge.makeInternalRenderBlock()
     }
 
     // MARK: AUAudioUnit overrides
 
     public override var inputBusses: AUAudioUnitBusArray { inputBusArray }
     public override var outputBusses: AUAudioUnitBusArray { outputBusArray }
-    public override var internalRenderBlock: AUInternalRenderBlock { renderBlock }
+    public override var internalRenderBlock: AUInternalRenderBlock { engineRenderBlock }
 
     /// Mono and stereo compatible: 1-in/1-out and 2-in/2-out.
     public override var channelCapabilities: [NSNumber]? {
@@ -94,7 +94,7 @@ public final class PitchEditorAudioUnit: AUAudioUnit {
         }
 
         bridge.hostTransportBlock = transportStateBlock
-        bridge.hostMusicalContextBlock = musicalContext
+        bridge.hostMusicalContextBlock = musicalContextBlock
 
         if let state = pendingState {
             pendingState = nil
