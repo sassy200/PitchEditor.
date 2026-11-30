@@ -161,7 +161,10 @@ extension PitchEngineBridge {
         let sel = NSSelectorFromString("duplicateBlobAsHarmony:semitoneShift:")
         typealias Fn = @convention(c) (AnyObject, Selector, Int, Float) -> Int
         let imp: IMP = method(for: sel)
-        return unsafeBitCast(imp, to: Fn.self)(self, sel, id,     func setTiming(_ id: Int, offset: Int64, stretch: Float, undo: Bool) -> Bool {
+        return unsafeBitCast(imp, to: Fn.self)(self, sel, id, shift)
+    }
+
+    func setTiming(_ id: Int, offset: Int64, stretch: Float, undo: Bool) -> Bool {
         let sel = NSSelectorFromString("setBlobTimingWithId:timeOffsetSamples:stretchRatio:registerUndo:")
         typealias Fn = @convention(c) (AnyObject, Selector, Int, Int64, Float, Bool) -> Bool
         let imp: IMP = method(for: sel)
