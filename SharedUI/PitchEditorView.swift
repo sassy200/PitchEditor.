@@ -161,7 +161,11 @@ extension PitchEngineBridge {
         let sel = NSSelectorFromString("duplicateBlobAsHarmony:semitoneShift:")
         typealias Fn = @convention(c) (AnyObject, Selector, Int, Float) -> Int
         let imp: IMP = method(for: sel)
-        return unsafeBitCast(imp, to: Fn.self)(self, sel, id, shift)
+        return unsafeBitCast(imp, to: Fn.self)(self, sel, id,     func setTiming(_ id: Int, offset: Int64, stretch: Float, undo: Bool) -> Bool {
+        let sel = NSSelectorFromString("setBlobTimingWithId:timeOffsetSamples:stretchRatio:registerUndo:")
+        typealias Fn = @convention(c) (AnyObject, Selector, Int, Int64, Float, Bool) -> Bool
+        let imp: IMP = method(for: sel)
+        return unsafeBitCast(imp, to: Fn.self)(self, sel, id, offset, stretch, undo)
     }
 }
 
@@ -956,7 +960,7 @@ final class PitchEditorModel: ObservableObject {
         for id in d.ids {
             guard let o = d.originals[id], let live = blob(id) else { continue }
             let off = o.timeOffsetSamples + dS
-            if bridge.setBlobTiming(withId: id, timeOffsetSamples: off, stretchRatio: o.stretchRatio, registerUndo: false) {
+            if bridge.setBlobTiming(id, offset: off, o.stretchRatio, undo: false) {
                 live.timeOffsetSamples = off
             }
         }
@@ -980,7 +984,7 @@ final class PitchEditorModel: ObservableObject {
                 stretch = Float(clampD(out0 + dS, srcLen * 0.25, srcLen * 4) / srcLen)
             }
         }
-        if bridge.setBlobTiming(withId: id, timeOffsetSamples: off, stretchRatio: stretch, registerUndo: false) {
+        if bridge.setBlobTiming(id, offset: off, stretch: stretch, undo: false) {
             live.timeOffsetSamples = off
             live.stretchRatio = stretch
         }
