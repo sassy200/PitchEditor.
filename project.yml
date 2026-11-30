@@ -1,0 +1,75 @@
+name: PitchEditor
+options:
+  bundleIdPrefix: com.cust
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SDKROOT: iphoneos
+    TARGETED_DEVICE_FAMILY: "2"
+targets:
+  PitchEditorApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: ["Info.plist"]
+      - path: DSP
+      - path: SharedUI
+    dependencies:
+      - target: PitchEditorAU
+        embed: true
+      - sdk: AVFoundation.framework
+      - sdk: AudioToolbox.framework
+      - sdk: CoreAudio.framework
+      - sdk: Accelerate.framework
+      - sdk: CoreAudioKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cust.pitcheditor
+        PRODUCT_NAME: PitchEditorApp
+        INFOPLIST_FILE: App/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        PROVISIONING_PROFILE_SPECIFIER: ""
+        HEADER_SEARCH_PATHS: ["$(SRCROOT)/DSP"]
+        SWIFT_OBJC_BRIDGING_HEADER: DSP/PitchEditor-Bridging-Header.h
+        CLANG_CXX_LANGUAGE_STANDARD: "c++17"
+        CLANG_CXX_LIBRARY: "libc++"
+  PitchEditorAU:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extension
+        excludes: ["Info.plist"]
+      - path: DSP
+      - path: SharedUI
+    dependencies:
+      - sdk: AVFoundation.framework
+      - sdk: AudioToolbox.framework
+      - sdk: CoreAudio.framework
+      - sdk: Accelerate.framework
+      - sdk: CoreAudioKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cust.pitcheditor.au
+        PRODUCT_NAME: PitchEditorAU
+        INFOPLIST_FILE: Extension/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        PROVISIONING_PROFILE_SPECIFIER: ""
+        HEADER_SEARCH_PATHS: ["$(SRCROOT)/DSP"]
+        SWIFT_OBJC_BRIDGING_HEADER: DSP/PitchEditor-Bridging-Header.h
+        CLANG_CXX_LANGUAGE_STANDARD: "c++17"
+        CLANG_CXX_LIBRARY: "libc++"
